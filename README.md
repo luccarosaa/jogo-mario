@@ -4,7 +4,7 @@ Jogo simples de pular obstáculos no navegador. O personagem deve saltar sobre o
 
 ## Como jogar
 
-Abra [`index.html`](index.html) no navegador e pressione uma tecla para pular. Após a colisão, pressione uma tecla para recarregar a página e tentar novamente. É um exercício independente, sem cadastro nem instalação.
+Abra [`index.html`](index.html) no navegador. Use **Espaço**, **seta para cima** ou o botão **Pular**; cada cano superado acrescenta um ponto. Após a colisão, use **Jogar novamente** ou a tecla **R** para reiniciar. É um exercício independente, sem cadastro nem instalação.
 
 ## Especificações técnicas
 

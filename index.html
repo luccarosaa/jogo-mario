@@ -1,24 +1,27 @@
 <!DOCTYPE html>
-
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-	<meta chartset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	
-	<link rel="icon" type="image/x-icon" href="img/icon.png">
-	<link rel="stylesheet" href="css/style.css">
-	<script src="js/script.js" defer></script>
-	
-	<title>Mário Pulando</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/icon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+    <title>Mário Pulando</title>
 </head>
 <body>
-	
-	<div class="game-board">
-		<img src="img/game-over.png" class="game-over"/>
-		<img src="img/clouds.png" class="clouds"/>
-		<img src="img/mario.gif" class="mario"/>
-		<img src="img/pipe.png" class="pipe"/>
-	</div>
-
+    <main>
+        <div class="game-board" aria-label="Jogo Mário: pule os canos">
+            <p class="score">Pontos: <output id="pontos">0</output></p>
+            <img src="img/game-over.png" class="game-over" alt="Fim de jogo" hidden>
+            <img src="img/clouds.png" class="clouds" alt="" aria-hidden="true">
+            <img src="img/mario.gif" class="mario" alt="" aria-hidden="true">
+            <img src="img/pipe.png" class="pipe" alt="" aria-hidden="true">
+        </div>
+        <div class="controls">
+            <button id="jump-button" type="button">Pular</button>
+            <button id="restart-button" type="button" hidden>Jogar novamente</button>
+            <p id="game-status" role="status" aria-live="polite">Use Espaço, seta para cima ou toque em Pular.</p>
+        </div>
+    </main>
 </body>
 </html>

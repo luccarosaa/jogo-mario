@@ -1,125 +1,148 @@
 * {
-	margin: 0;
-	padding: 0;
-	box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-	background: linear-gradient(#967c00, #813a00);
+    min-height: 100vh;
+    background: linear-gradient(#967c00, #813a00);
+    font-family: system-ui, sans-serif;
 }
 
 .game-board {
-	width: 100%;
-	height: 600px;
-	border-bottom: 25px solid #23A023;
-	margin: 0 auto;
-	position: relative;
-	overflow: hidden;
-	background: linear-gradient(#87CEEB, #E0F6FF);
+    width: 100%;
+    height: min(600px, 72vh);
+    min-height: 320px;
+    border-bottom: 25px solid #23a023;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(#87ceeb, #e0f6ff);
 }
 
 .pipe {
-	position: absolute;
-	bottom: -1%;
-	width: 85px;
-	animation: pipe-animation 1.5s infinite linear;
+    position: absolute;
+    bottom: -1%;
+    width: 85px;
+    animation: pipe-animation 2.5s infinite linear;
 }
 
 .mario {
-	width: 100px;
-	position: absolute;
-	bottom: 0;
-	left: 5%;
+    width: 100px;
+    position: absolute;
+    bottom: 0;
+    left: 5%;
 }
 
 .jump {
-	animation: jump 500ms ease-out;
+    animation: jump 700ms ease-out;
 }
 
 .clouds {
-	width: 770px;
-	position: absolute;
-	animation: clouds-animation 20s infinite linear;
+    width: 770px;
+    max-width: none;
+    position: absolute;
+    animation: clouds-animation 20s infinite linear;
+}
+
+.score {
+    position: absolute;
+    z-index: 1;
+    top: 1rem;
+    left: 1rem;
+    color: #17300e;
+    background: #e0f6ff;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-weight: 700;
+    font-size: 1.25rem;
 }
 
 .game-over {
-	width: 600px;
-	visibility: hidden;
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	transform: translate(-50%, -50%);
-	z-index: 1;
-	animation: blink 0.5s;
-	animation-iteration-count: 7;
+    width: min(600px, 90%);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    color: white;
+}
+
+.controls button {
+    padding: 0.75rem 1rem;
+    border: 2px solid #17300e;
+    border-radius: 0.5rem;
+    background: #e0f6ff;
+    color: #17300e;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.controls button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+.controls button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
 }
 
 @keyframes pipe-animation {
-	from {
-		right: 0;
-	}
-	
-	from {
-		right: -5%;
-	}
-	
-	to {
-		right: 100%;
-	}
+    from { right: -85px; }
+    to { right: calc(100% + 85px); }
 }
 
 @keyframes jump {
-	
-	from {right:0;}
-	
-	0% {
-		bottom: 0;
-	}
-	
-	40% {
-		bottom: 180px;
-	}
-	
-	50% {
-		bottom: 180px;
-	}
-	
-	65% {
-		bottom: 180px;
-	}
-	
-	100% {
-		bottom: 0;
-	}
-	
+    0%, 100% { bottom: 0; }
+    25%, 80% { bottom: 180px; }
 }
 
 @keyframes clouds-animation {
-	from {right:o;}
-	
-	from {
-		right: -35%;
-	}
-	
-	to {
-		right: 100%;
-	}
+    from { right: -770px; }
+    to { right: 100%; }
 }
 
-@keyframes blink {
-    0% {
-        opacity:1;
-    }
-	
-	0% {
-        opacity:1;
-    }
-	
-    50% {
-        opacity:0;
-    }
-	
-    100% {
-        opacity:1;
-    }
-} 
+@media (max-width: 480px) {
+    .pipe { width: 60px; animation-name: pipe-animation-small; animation-duration: 2s; }
+    .mario { width: 70px; }
+    .jump { animation-duration: 1100ms; }
+    .clouds { width: 500px; animation-name: clouds-animation-small; }
+    .game-over { width: min(360px, 90%); }
+    .controls { align-items: flex-start; }
+    #game-status { flex-basis: 100%; }
+}
+
+@keyframes pipe-animation-small {
+    from { right: -60px; }
+    to { right: calc(100% + 60px); }
+}
+
+@keyframes clouds-animation-small {
+    from { right: -500px; }
+    to { right: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* Só o movimento essencial ao jogo permanece; o cenário fica estático. */
+    .clouds { animation: none; right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 480px) {
+    .clouds { right: -300px; }
+}
